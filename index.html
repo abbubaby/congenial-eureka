@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b20">
+  <meta name="description" content="A quiet, interactive cosmic meditation on twin flames, twin rays, and union in space.">
+  <title>Between Two Stars — A Cosmic Union</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f7f2ff;
+      --muted: #b7b3d2;
+      --violet: #aa7cff;
+      --rose: #ff91c8;
+      --cyan: #87e9ff;
+      --night: #090b20;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--night); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at 50% 48%, #24204a 0%, #11132f 35%, var(--night) 76%);
+    }
+    button { font: inherit; }
+    .stars, .nebula { position: fixed; inset: 0; pointer-events: none; }
+    .stars {
+      opacity: .8;
+      background-image:
+        radial-gradient(1px 1px at 8% 18%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 17% 72%, #d7d0ff 98%, transparent),
+        radial-gradient(1px 1px at 29% 33%, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 42% 12%, #c6f5ff 98%, transparent),
+        radial-gradient(1px 1px at 57% 81%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 68% 25%, #f8d7ff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 79% 63%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 91% 37%, #d7d0ff 98%, transparent),
+        radial-gradient(1px 1px at 94% 88%, #fff 98%, transparent);
+      background-size: 390px 310px;
+      animation: drift 90s linear infinite;
+    }
+    .nebula {
+      background: radial-gradient(ellipse at 50% 53%, transparent 14%, #a658b414 42%, transparent 70%),
+                  radial-gradient(ellipse at 22% 64%, #5882d110, transparent 38%);
+      filter: blur(18px);
+    }
+    main {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 48px 22px 40px;
+      isolation: isolate;
+    }
+    .experience { width: min(100%, 850px); text-align: center; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #d3b9ff;
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 8vw, 5.2rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.03;
+      text-shadow: 0 0 36px #cf9cff48;
+    }
+    .subtitle {
+      max-width: 520px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: clamp(.98rem, 2.4vw, 1.12rem);
+      line-height: 1.7;
+    }
+    .cosmos {
+      position: relative;
+      width: min(100%, 570px);
+      aspect-ratio: 1.7;
+      margin: 4px auto -4px;
+      display: grid;
+      place-items: center;
+      perspective: 700px;
+    }
+    .orbit {
+      position: absolute;
+      width: 82%;
+      height: 66%;
+      border: 1px solid #d5c6ff32;
+      border-radius: 50%;
+      transform: rotateX(63deg) rotate(-13deg);
+      box-shadow: 0 0 28px #a976ff12, inset 0 0 24px #a976ff0b;
+    }
+    .orbit::before, .orbit::after {
+      content: "";
+      position: absolute;
+      inset: 12% -3%;
+      border: 1px solid #8cecff20;
+      border-radius: 50%;
+      transform: rotate(48deg);
+    }
+    .orbit::after { inset: -10% 18%; transform: rotate(-48deg); border-color: #ff9acb20; }
+    .sun {
+      position: absolute;
+      width: clamp(72px, 17vw, 112px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transition: transform 1.2s cubic-bezier(.2,.8,.2,1), opacity 1s ease;
+    }
+    .sun.one {
+      left: 23%;
+      background: radial-gradient(circle at 33% 28%, #fff7ff 0 3%, #ffc0e8 12%, #fc81cc 32%, #ae54d8 62%, #643fbd 100%);
+      box-shadow: 0 0 25px #ff8fdc, 0 0 70px #e75bb888, 0 0 130px #bd64ff50;
+      animation: pulse 5s ease-in-out infinite;
+    }
+    .sun.two {
+      right: 23%;
+      background: radial-gradient(circle at 34% 27%, #fff 0 3%, #c5f9ff 12%, #80dff5 34%, #6587ed 65%, #5246b4 100%);
+      box-shadow: 0 0 25px #8ceeff, 0 0 70px #70bcff88, 0 0 130px #7470ff50;
+      animation: pulse 5s ease-in-out -2.5s infinite;
+    }
+    .bridge {
+      position: absolute;
+      width: 0;
+      height: 3px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, transparent, #ffabe5, #fff, #a4efff, transparent);
+      box-shadow: 0 0 22px 6px #d799ff88;
+      opacity: .1;
+      transition: width 1.2s ease, opacity 1s ease;
+    }
+    .core {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 22px 8px #fff, 0 0 70px 20px #d590ff;
+      opacity: 0;
+      transform: scale(.2);
+      transition: opacity .8s ease .45s, transform 1s cubic-bezier(.2,.8,.2,1) .45s;
+    }
+    .caption {
+      position: absolute;
+      bottom: 1%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 12%;
+      color: #d1c9ea;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .caption span:last-child { color: #b9eefa; }
+    .aligned .sun.one { transform: translateX(83%); }
+    .aligned .sun.two { transform: translateX(-83%); }
+    .aligned .bridge { width: 40%; opacity: .9; }
+    .aligned .core { opacity: 1; transform: scale(1); }
+    .message {
+      min-height: 3.4em;
+      margin: 0 auto 20px;
+      color: #e5dcf4;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.1rem, 3vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.6;
+      transition: opacity .3s ease;
+    }
+    .actions { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .align-button {
+      min-height: 50px;
+      padding: 0 25px;
+      border: 1px solid #e6caff88;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(110deg, #a759c9, #6858bc 55%, #458bb9);
+      box-shadow: 0 0 25px #9f6bff38, inset 0 1px #ffffff38;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .align-button:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 0 32px #a977ff70; }
+    .align-button:focus-visible, .reset:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    .reset {
+      min-height: 44px;
+      padding: 0 10px;
+      border: 0;
+      color: #c6bddc;
+      background: transparent;
+      cursor: pointer;
+    }
+    .footnote { margin: 26px 0 0; color: #8d89a9; font-size: .75rem; letter-spacing: .04em; }
+    @keyframes pulse { 0%,100% { filter: brightness(.94); } 50% { filter: brightness(1.16); } }
+    @keyframes drift { to { background-position: 390px 310px; } }
+    @media (max-width: 520px) {
+      main { padding-inline: 18px; }
+      .cosmos { width: 115%; margin-left: -7.5%; }
+      .sun.one { left: 17%; }
+      .sun.two { right: 17%; }
+      .aligned .sun.one { transform: translateX(95%); }
+      .aligned .sun.two { transform: translateX(-95%); }
+      .caption { padding-inline: 10%; font-size: .61rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      .stars { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="nebula" aria-hidden="true"></div>
+  <main>
+    <section class="experience" aria-labelledby="title">
+      <p class="eyebrow">A small meditation among the stars</p>
+      <h1 id="title">Between Two Stars</h1>
+      <p class="subtitle">Two lights, each whole in itself, finding a shared rhythm across the quiet of space.</p>
+
+      <div class="cosmos" id="cosmos" aria-label="Two radiant stars moving into alignment">
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="sun one" aria-hidden="true"></div>
+        <div class="sun two" aria-hidden="true"></div>
+        <div class="bridge" aria-hidden="true"></div>
+        <div class="core" aria-hidden="true"></div>
+        <div class="caption" aria-hidden="true"><span>Twin flame</span><span>Twin ray</span></div>
+      </div>
+
+      <p class="message" id="message" aria-live="polite">Across the dark, two constellations answer.</p>
+      <div class="actions">
+        <button class="align-button" id="align" type="button" aria-pressed="false">Bring the lights together</button>
+        <button class="reset" id="reset" type="button" hidden>Begin again</button>
+      </div>
+      <p class="footnote">Union is not disappearance. It is two lights making more sky.</p>
+    </section>
+  </main>
+  <script>
+    const scene = document.getElementById('cosmos');
+    const alignButton = document.getElementById('align');
+    const resetButton = document.getElementById('reset');
+    const message = document.getElementById('message');
+
+    alignButton.addEventListener('click', () => {
+      const aligned = scene.classList.toggle('aligned');
+      alignButton.setAttribute('aria-pressed', String(aligned));
+      alignButton.textContent = aligned ? 'The lights are together' : 'Bring the lights together';
+      resetButton.hidden = !aligned;
+      message.textContent = aligned
+        ? 'Not one light replacing another—two rays meeting, and making a new horizon.'
+        : 'Across the dark, two constellations answer.';
+    });
+
+    resetButton.addEventListener('click', () => {
+      scene.classList.remove('aligned');
+      alignButton.setAttribute('aria-pressed', 'false');
+      alignButton.textContent = 'Bring the lights together';
+      resetButton.hidden = true;
+      message.textContent = 'Across the dark, two constellations answer.';
+      alignButton.focus();
+    });
+  </script>
+</body>
+</html>
